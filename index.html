@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog do Evans — Fé, Economia e Lazer</title>
+  <meta name="description" content="Blog do Evans por Evandro N. Zanelato: reflexões bíblicas diárias, estratégias de operações em bolsa (Profit) e lazer." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --faith: #7c3aed;
+      --faith-bg: #f5f3ff;
+      --finance: #047857;
+      --finance-bg: #ecfdf5;
+      --leisure: #d97706;
+      --leisure-bg: #fffbeb;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 2.5rem 1.25rem 2rem;
+      border-bottom: 4px solid #3b82f6;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .brand h1 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .byline {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      margin-top: 0.2rem;
+      font-weight: 400;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.6rem 1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: #fff;
+    }
+    .btn-primary:hover { background: #1d4ed8; }
+
+    .btn-outline {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border-color: rgba(255,255,255,0.25);
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.2); }
+
+    .btn-whatsapp {
+      background: #16a34a;
+      color: #fff;
+    }
+    .btn-whatsapp:hover { background: #15803d; }
+
+    .btn-soft {
+      background: var(--surface-alt);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-soft:hover { background: #e2e8f0; }
+
+    /* Navigation Tabs */
+    nav.pillars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .nav-tab {
+      background: rgba(255,255,255,0.1);
+      color: #e2e8f0;
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .nav-tab:hover, .nav-tab.active {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: #ffffff;
+    }
+
+    /* Main Grid */
+    main {
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+      max-width: 420px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.65rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: var(--surface);
+    }
+
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .layout-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Cards & Articles */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.65rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.75rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.75rem;
+    }
+
+    .badge-faith { background: var(--faith-bg); color: var(--faith); }
+    .badge-finance { background: var(--finance-bg); color: var(--finance); }
+    .badge-leisure { background: var(--leisure-bg); color: var(--leisure); }
+
+    .card h2 {
+      font-size: 1.45rem;
+      line-height: 1.3;
+      margin-bottom: 0.45rem;
+      color: var(--text);
+    }
+
+    .meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1.1rem;
+    }
+
+    .verse-illustration {
+      margin: 1.25rem 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #fdf4ff;
+    }
+
+    .verse-illustration svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .reflection-box {
+      background: var(--faith-bg);
+      border-left: 4px solid var(--faith);
+      padding: 1rem 1.15rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1rem 0;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Commandments Tabs */
+    .subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 1rem 0;
+    }
+
+    .subtab-btn {
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .subtab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .commandment-list {
+      list-style: none;
+      display: grid;
+      gap: 0.65rem;
+      margin-top: 0.75rem;
+    }
+
+    .commandment-list li {
+      background: var(--surface-alt);
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      border-left: 3px solid var(--primary);
+    }
+
+    /* Profit Strategies Grid */
+    .strategies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1.1rem;
+    }
+
+    .strategy-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem;
+      background: #f8fafc;
+    }
+
+    .strategy-item h3 {
+      font-size: 1.05rem;
+      color: var(--finance);
+      margin-bottom: 0.35rem;
+    }
+
+    .strategy-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .strategy-details {
+      display: none;
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--border);
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .strategy-details.open {
+      display: block;
+    }
+
+    /* Sidebar */
+    aside .widget {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+
+    aside h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+
+    .pillar-summary {
+      list-style: none;
+      display: grid;
+      gap: 0.65rem;
+      font-size: 0.9rem;
+    }
+
+    .pillar-summary li {
+      padding: 0.65rem 0.8rem;
+      border-radius: 10px;
+      background: var(--surface-alt);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 560px;
+      width: 100%;
+      padding: 1.75rem;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 2rem 1.25rem;
+      font-size: 0.88rem;
+      border-top: 1px solid #1e293b;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: #0f172a;
+      color: #fff;
+      padding: 0.8rem 1.2rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      display: none;
+      z-index: 200;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <h1>Blog do Evans</h1>
+          <p class="byline">Por Evandro N. Zanelato &bull; Fé e Reflexão, Economia &amp; Bolsa e Lazer</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-primary" onclick="openModal()">+ Nova Publicação</button>
+          <button class="btn btn-outline" onclick="shareSiteWhatsApp()">Compartilhar Blog</button>
+        </div>
+      </div>
+
+      <nav class="pillars" aria-label="Temas principais">
+        <button class="nav-tab active" data-filter="all" onclick="filterPosts('all', this)">Todos os Temas</button>
+        <button class="nav-tab" data-filter="fe" onclick="filterPosts('fe', this)">1. Fé e Reflexão</button>
+        <button class="nav-tab" data-filter="economia" onclick="filterPosts('economia', this)">2. Economia e Mercado Financeiro</button>
+        <button class="nav-tab" data-filter="lazer" onclick="filterPosts('lazer', this)">3. Lazer e Esportes</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="toolbar">
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="Buscar artigos, versículos ou estratégias Profit..." oninput="searchPosts()" />
+      </div>
+      <div style="font-size: 0.88rem; color: var(--text-muted);">
+        Pronto para publicar no <strong>GitHub Pages</strong> &bull; Acesso livre sem pedido de permissão
+      </div>
+    </div>
+
+    <div class="layout-grid">
+      <section id="postsContainer">
+
+        <!-- POST 1: VERSÍCULO DO DIA - GÁLATAS 2:20 -->
+        <article class="card post-card" data-category="fe">
+          <span class="badge badge-faith">1. Fé e Reflexão &bull; Bíblia Online</span>
+          <h2>Mudança de eixo: viver com mais propósito e menos peso — Gálatas 2:20 (NVI)</h2>
+          <p class="meta">Por Evandro N. Zanelato &bull; Devocional Diário / Semanal</p>
+
+          <div class="verse-illustration" role="img" aria-label="Ilustração de pôr do sol na praia com surfista caminhando e o versículo de Gálatas 2:20">
+            <svg viewBox="0 0 800 380" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="sunsetSky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#3b2f63"/>
+                  <stop offset="45%" stop-color="#c06c84"/>
+                  <stop offset="78%" stop-color="#f8b195"/>
+                  <stop offset="100%" stop-color="#fde4cf"/>
+                </linearGradient>
+                <linearGradient id="oceanGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#2b5876"/>
+                  <stop offset="100%" stop-color="#4e4376"/>
+                </linearGradient>
+                <linearGradient id="sandGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#e6ccb2"/>
+                  <stop offset="100%" stop-color="#ddb892"/>
+                </linearGradient>
+              </defs>
+              <!-- Céu -->
+              <rect width="800" height="230" fill="url(#sunsetSky)" />
+              <!-- Sol -->
+              <circle cx="620" cy="185" r="46" fill="#fff3b0" opacity="0.85" />
+              <!-- Mar -->
+              <rect y="210" width="800" height="65" fill="url(#oceanGrad)" />
+              <!-- Areia -->
+              <rect y="275" width="800" height="105" fill="url(#sandGrad)" />
+              <!-- Reflexo em X na areia molhada -->
+              <line x1="540" y1="290" x2="640" y2="365" stroke="#fff8e7" stroke-width="4" opacity="0.65" />
+              <line x1="640" y1="290" x2="540" y2="365" stroke="#fff8e7" stroke-width="4" opacity="0.65" />
+              <!-- Silhueta Surfista + Prancha + Cruz -->
+              <g transform="translate(470, 225)">
+                <!-- Prancha -->
+                <ellipse cx="14" cy="48" rx="7" ry="38" transform="rotate(-14 14 48)" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+                <!-- Corpo -->
+                <circle cx="32" cy="22" r="6" fill="#1e293b"/>
+                <path d="M32 29 L30 56 L23 78 M30 56 L38 78 M31 35 L18 46 M32 35 L46 43" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                <!-- Pequena Cruz na mão -->
+                <line x1="48" y1="32" x2="48" y2="54" stroke="#1e293b" stroke-width="2.5"/>
+                <line x1="42" y1="39" x2="54" y2="39" stroke="#1e293b" stroke-width="2.5"/>
+              </g>
+              <!-- Texto do Versículo -->
+              <text x="36" y="46" fill="#ffffff" font-family="Georgia, serif" font-size="17.5" font-weight="bold">
+                “Fui crucificado com Cristo. Assim, já não sou eu quem vive,
+              </text>
+              <text x="36" y="72" fill="#ffffff" font-family="Georgia, serif" font-size="17.5" font-weight="bold">
+                mas Cristo vive em mim. A vida que agora vivo no corpo,
+              </text>
+              <text x="36" y="98" fill="#ffffff" font-family="Georgia, serif" font-size="17.5" font-weight="bold">
+                vivo-a pela fé no Filho de Deus, que me amou e se entregou por mim.”
+              </text>
+              <text x="36" y="130" fill="#fde4cf" font-family="sans-serif" font-size="14" font-weight="bold">
+                Gálatas 2:20 (NVI) &bull; Blog do Evans
+              </text>
+            </svg>
+          </div>
+
+          <p>
+            Essa passagem aponta para uma virada de chave na forma como encaramos a própria vida. Em vez de colocar o esforço solitário, o ego ou as pressões do dia a dia no centro de tudo, ela convida a viver apoiado na confiança, no amor e na entrega de Cristo.
+          </p>
+          <p style="margin-top: 0.75rem;">
+            Na prática, isso não significa fugir das responsabilidades — pelo contrário. Significa viver o presente com mais serenidade, clareza de propósito e consciência de que não precisamos carregar tudo sozinhos.
+          </p>
+
+          <div class="reflection-box">
+            <strong>Para refletir hoje:</strong> O que hoje está roubando a minha paz ou tomando um espaço maior do que merece na minha rotina?
+          </div>
+
+          <div class="card-actions">
+            <button class="btn btn-whatsapp" onclick="copyVerseWhatsApp()">Copiar Versículo p/ WhatsApp</button>
+          </div>
+        </article>
+
+        <!-- POST 2: ARTIGO DOS DEZ MANDAMENTOS -->
+        <article class="card post-card" data-category="fe">
+          <span class="badge badge-faith">1. Fé e Reflexão &bull; Estudo Comparativo</span>
+          <h2>O homem sem Jesus continua desobediente à palavra de Deus! — Estatísticas brasileiras e mundiais</h2>
+          <p class="meta">Por Evandro N. Zanelato &bull; Panorama Brasil e Mundo</p>
+
+          <p>
+            Cruzar os Dez Mandamentos com indicadores contemporâneos exige separar crimes tipificados em lei e métricas comportamentais ou culturais daqueles preceitos espirituais e de consciência que não possuem medição criminal direta. Onde não há ranking oficial padronizado por país, são utilizados indicadores globais correlatos (segurança pública, percepção de corrupção, endividamento familiar e pesquisas comportamentais).
+          </p>
+
+          <div class="subtabs">
+            <button class="subtab-btn active" onclick="switchMandamentos('brasil', this)">1. Recorte Brasileiro (I a X)</button>
+            <button class="subtab-btn" onclick="switchMandamentos('mundo', this)">2. Comparativo Mundial (Brasil, EUA e Mundo)</button>
+          </div>
+
+          <ul id="mandamentos-brasil" class="commandment-list">
+            <li><strong>I. Não terás outros deuses diante de mim:</strong> cerca de 10% a 11% se declaram sem religião, ateus ou agnósticos, e cerca de 3% a 4% pertencem a religiões não-abraâmicas (Censo IBGE).</li>
+            <li><strong>II. Não farás para ti imagem de escultura:</strong> mais de 50% da população se declara católica apostólica romana, tradição com forte presença de veneração de imagens sacras.</li>
+            <li><strong>III. Não tomarás o nome de Deus em vão:</strong> sem métrica penal específica no Estado laico; falso testemunho em juízo entra no Mandamento IX.</li>
+            <li><strong>IV. Lembra-te do dia de sábado, para o santificar:</strong> cerca de 1% a 2% pertencem a denominações sabatistas, e mais de 35% dos trabalhadores atuam em escalas que incluem sábados e domingos.</li>
+            <li><strong>V. Honra a teu pai e a tua mãe:</strong> mais de 130 mil denúncias anuais no Disque 100 de violações contra idosos (negligência, abandono e violências, majoritariamente intrafamiliares).</li>
+            <li><strong>VI. Não matarás:</strong> 40.775 mortes violentas intencionais no último balanço anual consolidado (taxa de 19,1 por 100 mil habitantes, incluindo 1.571 feminicídios).</li>
+            <li><strong>VII. Não adulterarás:</strong> infidelidade conjugal descriminalizada desde 2005; pesquisas comportamentais apontam que entre 35% e 45% dos casados ou em união estável admitem traição.</li>
+            <li><strong>VIII. Não furtarás:</strong> média de 258 estelionatos/golpes por hora (&gt;2,2 milhões/ano), além de mais de 1,5 milhão de furtos e cerca de 800 mil roubos anuais.</li>
+            <li><strong>IX. Não dirás falso testemunho:</strong> processos judiciais por falso testemunho e denunciação caluniosa no CNJ, além de mais de 60% dos brasileiros relatando contato ou compartilhamento de notícias falsas.</li>
+            <li><strong>X. Não cobiçarás:</strong> cerca de 78% das famílias brasileiras endividadas (CNC), somadas a fraudes e crimes financeiros motivados por ganância.</li>
+          </ul>
+
+          <ul id="mandamentos-mundo" class="commandment-list" style="display:none;">
+            <li><strong>I. Outros deuses (pluralidade/não-afiliação):</strong> Brasil, Estados Unidos e países com alta proporção sem afiliação religiosa formal (ex.: República Tcheca, Coreia do Norte, Japão).</li>
+            <li><strong>II. Imagens de escultura (veneração/tradição sacra):</strong> Brasil, Estados Unidos e países com forte tradição devocional/católica (ex.: México, Filipinas, Itália).</li>
+            <li><strong>III. Nome em vão (blasfêmia/legislação e normas):</strong> Brasil, Estados Unidos e países com leis rígidas contra blasfêmia ou ofensa religiosa (ex.: Paquistão, Irã, Arábia Saudita).</li>
+            <li><strong>IV. Dia de sábado / descanso (escalas e jornadas):</strong> Brasil, Estados Unidos e países com alta pressão de trabalho/serviços ou fins de semana (ex.: Coreia do Sul, Japão, México).</li>
+            <li><strong>V. Honra a pai e mãe (vulnerabilidade/idosos):</strong> Brasil, Estados Unidos e países com desafios de cuidado/envelhecimento/violência familiar (ex.: China, Índia, África do Sul).</li>
+            <li><strong>VI. Não matarás (homicídios/mortes violentas):</strong> Brasil, Estados Unidos e países com altas taxas ou volumes de violência letal (ex.: Jamaica, África do Sul, México).</li>
+            <li><strong>VII. Não adulterarás (infidelidade conjugal):</strong> Brasil, Estados Unidos e países frequentemente citados em levantamentos internacionais sobre infidelidade (ex.: Tailândia, França, Alemanha).</li>
+            <li><strong>VIII. Não furtarás (crimes patrimoniais/roubos/fraudes):</strong> Brasil, Estados Unidos e países com alta incidência ou percepção de crimes patrimoniais (ex.: África do Sul, Turquia, Argentina).</li>
+            <li><strong>IX. Falso testemunho (corrupção/desinformação):</strong> Brasil, Estados Unidos e países com piores índices de percepção de corrupção ou desinformação (ex.: Sudão do Sul, Somália, Venezuela).</li>
+            <li><strong>X. Não cobiçarás (endividamento/consumo):</strong> Brasil, Estados Unidos e países com alto endividamento das famílias ou cultura de crédito/consumo (ex.: Coreia do Sul, Reino Unido).</li>
+          </ul>
+
+          <div class="card-actions">
+            <button class="btn btn-whatsapp" onclick="shareArticleWhatsApp('O homem sem Jesus continua desobediente à palavra de Deus! — Estatísticas brasileiras e mundiais')">Compartilhar Estudo no WhatsApp</button>
+          </div>
+        </article>
+
+        <!-- POST 3: SUMÁRIO DAS 6 ESTRATÉGIAS PROFIT -->
+        <article class="card post-card" data-category="economia">
+          <span class="badge badge-finance">2. Economia e Mercado Financeiro &bull; Profit (Nelogica)</span>
+          <h2>Sumário Completo: As 6 Estratégias Criadas para Operações em Bolsa no Profit</h2>
+          <p class="meta">Por Evandro N. Zanelato &bull; Série Especial de Estratégias Operacionais (NTSL)</p>
+
+          <p>
+            Apresentamos o mapa completo das <strong>6 estratégias desenvolvidas para o Profit</strong>. Nos próximos artigos aqui no <strong>Blog do Evans</strong>, vamos detalhar cada uma delas individualmente, incluindo regras de entrada, gestão de risco, horários operacionais e comportamento em diferentes cenários de volatilidade.
+          </p>
+
+          <div class="strategies-grid">
+            <div class="strategy-item">
+              <div class="strategy-meta">ESTRATÉGIA #01 &bull; TENDÊNCIA</div>
+              <h3>Seguidor de Fluxo &amp; Médias Alinhadas</h3>
+              <p style="font-size:0.9rem;">Captura movimentos direcionais após rompimento de congestão com filtro de inclinação.</p>
+              <button class="btn btn-soft" style="margin-top:0.6rem; font-size:0.8rem;" onclick="toggleDetails(this)">Ver parâmetros técnicos</button>
+              <div class="strategy-details">
+                <strong>Ativos sugeridos:</strong> WIN / WDO &bull; <strong>Tempo gráfico:</strong> 5 min / Renko<br/>
+                <strong>Gestão:</strong> Stop técnico na mínima/máxima do candle de gatilho + trailing stop após 1x o risco.
+              </div>
+            </div>
+
+            <div class="strategy-item">
+              <div class="strategy-meta">ESTRATÉGIA #02 &bull; REVERSÃO</div>
+              <h3>Exaustão em Bandas &amp; VWAP</h3>
+              <p style="font-size:0.9rem;">Busca retornos à média em regiões extremas de desvio padrão intraday.</p>
+              <button class="btn btn-soft" style="margin-top:0.6rem; font-size:0.8rem;" onclick="toggleDetails(this)">Ver parâmetros técnicos</button>
+              <div class="strategy-details">
+                <strong>Ativos sugeridos:</strong> WDO / Ações líquidas &bull; <strong>Tempo gráfico:</strong> 5 min / 15 min<br/>
+                <strong>Gestão:</strong> Alvo parcial na VWAP diária e filtro de volume decrescente no topo/fundo.
+              </div>
+            </div>
+
+            <div class="strategy-item">
+              <div class="strategy-meta">ESTRATÉGIA #03 &bull; ABERTURA</div>
+              <h3>Rompimento da Primeira Hora (Opening Range)</h3>
+              <p style="font-size:0.9rem;">Opera a definição de direção institucional logo após a formação do range inicial.</p>
+              <button class="btn btn-soft" style="margin-top:0.6rem; font-size:0.8rem;" onclick="toggleDetails(this)">Ver parâmetros técnicos</button>
+              <div class="strategy-details">
+                <strong>Ativos sugeridos:</strong> WIN &bull; <strong>Janela:</strong> 09h30 às 11h30<br/>
+                <strong>Gestão:</strong> Limite máximo de 2 operações por dia com trava diária de perda.
+              </div>
+            </div>
+
+            <div class="strategy-item">
+              <div class="strategy-meta">ESTRATÉGIA #04 &bull; PULLBACK</div>
+              <h3>Retração em Zona de Liquidez</h3>
+              <p style="font-size:0.9rem;">Entradas a favor da tendência principal durante correções curtas de baixo volume.</p>
+              <button class="btn btn-soft" style="margin-top:0.6rem; font-size:0.8rem;" onclick="toggleDetails(this)">Ver parâmetros técnicos</button>
+              <div class="strategy-details">
+                <strong>Ativos sugeridos:</strong> WIN / WDO &bull; <strong>Tempo gráfico:</strong> 2 min / 5 min<br/>
+                <strong>Gestão:</strong> Relação risco/retorno mínima de 1:2 com proteção no ponto de entrada (breakeven).
+              </div>
+            </div>
+
+            <div class="strategy-item">
+              <div class="strategy-meta">ESTRATÉGIA #05 &bull; VOLATILIDADE</div>
+              <h3>Expansão de ATR &amp; Gatilho NTSL</h3>
+              <p style="font-size:0.9rem;">Identifica aceleração súbita de amplitude após períodos de compressão de preços.</p>
+              <button class="btn btn-soft" style="margin-top:0.6rem; font-size:0.8rem;" onclick="toggleDetails(this)">Ver parâmetros técnicos</button>
+              <div class="strategy-details">
+                <strong>Ativos sugeridos:</strong> Índices e Dólar Futuro &bull; <strong>Indicador base:</strong> ATR + HiLo<br/>
+                <strong>Gestão:</strong> Posição ajustada dinamicamente conforme a volatilidade do dia.
+              </div>
+            </div>
+
+            <div class="strategy-item">
+              <div class="strategy-meta">ESTRATÉGIA #06 &bull; SWING / POSIÇÃO</div>
+              <h3>Filtro Macro &amp; Fechamento Diário</h3>
+              <p style="font-size:0.9rem;">Operações de prazo mais longo alinhadas ao cenário macroeconômico e tendência semanal.</p>
+              <button class="btn btn-soft" style="margin-top:0.6rem; font-size:0.8rem;" onclick="toggleDetails(this)">Ver parâmetros técnicos</button>
+              <div class="strategy-details">
+                <strong>Ativos sugeridos:</strong> Ações B3 / ETFs &bull; <strong>Tempo gráfico:</strong> Diário<br/>
+                <strong>Gestão:</strong> Saída por perda de estrutura semanal ou atingimento de alvo projetado.
+              </div>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <button class="btn btn-whatsapp" onclick="shareArticleWhatsApp('Sumário Completo: As 6 Estratégias Criadas para o Profit')">Divulgar Sumário no WhatsApp</button>
+          </div>
+        </article>
+
+        <!-- POST 4: LAZER E ESPORTES -->
+        <article class="card post-card" data-category="lazer">
+          <span class="badge badge-leisure">3. Lazer e Esportes &bull; Bem-Estar</span>
+          <h2>Futebol, família e descanso fora das telas: o equilíbrio que sustenta as decisões</h2>
+          <p class="meta">Por Evandro N. Zanelato &bull; Crônicas, Esporte e Variedades</p>
+
+          <p>
+            Acompanhar o mercado financeiro e manter a disciplina diária exige foco, mas ninguém toma boas decisões com a mente sobrecarregada. Nesta seção de <strong>Lazer</strong> do Blog do Evans, vamos compartilhar resenhas de futebol, dicas de passeios, viagens, gastronomia e momentos simples que renovam as energias ao lado da família e dos amigos.
+          </p>
+
+          <div class="card-actions">
+            <button class="btn btn-whatsapp" onclick="shareArticleWhatsApp('Futebol, família e descanso fora das telas — Blog do Evans')">Compartilhar no WhatsApp</button>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- SIDEBAR -->
+      <aside>
+        <div class="widget">
+          <h3>Os 3 Pilares do Blog do Evans</h3>
+          <ul class="pillar-summary">
+            <li><strong>1. Fé e Reflexão:</strong> Versículo do dia (Bíblia Online), estudos bíblicos e mensagens de encorajamento.</li>
+            <li><strong>2. Economia e Bolsa:</strong> As 6 estratégias do Profit, gestão de risco e leitura do cenário econômico.</li>
+            <li><strong>3. Lazer:</strong> Futebol, viagens, passeios e assuntos leves do dia a dia.</li>
+          </ul>
+        </div>
+
+        <div class="widget">
+          <h3>Publicação Grátis e Sem Permissão</h3>
+          <p style="font-size:0.88rem; color: var(--text-muted); margin-bottom:0.75rem;">
+            Este arquivo <code>index.html</code> é 100% independente. Ao subi-lo no <strong>GitHub Pages</strong> (repositório público), qualquer pessoa que clicar no seu link no WhatsApp abrirá o blog direto, sem tela de solicitação de acesso.
+          </p>
+          <button class="btn btn-soft" style="width:100%; justify-content:center;" onclick="downloadHTML()">Baixar este index.html</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>Blog do Evans</strong> &bull; Todos os direitos reservados &copy; 2026 Evandro N. Zanelato.</p>
+      <p style="margin-top:0.35rem; font-size:0.82rem;">Fé e Reflexão &bull; Economia e Mercado Financeiro &bull; Lazer</p>
+    </div>
+  </footer>
+
+  <!-- MODAL NOVO POST -->
+  <div class="modal-backdrop" id="postModal">
+    <div class="modal">
+      <h2 style="margin-bottom:1rem;">Publicar Novo Artigo no Blog do Evans</h2>
+      <div class="form-group">
+        <label for="postCategory">Tema (Pilar)</label>
+        <select id="postCategory">
+          <option value="fe">1. Fé e Reflexão</option>
+          <option value="economia">2. Economia e Mercado Financeiro</option>
+          <option value="lazer">3. Lazer e Esportes</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="postTitle">Título da Publicação</label>
+        <input type="text" id="postTitle" placeholder="Ex.: Estratégia #01 do Profit — Regras detalhadas" />
+      </div>
+      <div class="form-group">
+        <label for="postContent">Conteúdo</label>
+        <textarea id="postContent" rows="5" placeholder="Escreva aqui sua reflexão, análise de mercado ou crônica de lazer..."></textarea>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:0.6rem;">
+        <button class="btn btn-soft" onclick="closeModal()">Cancelar</button>
+        <button class="btn btn-primary" onclick="saveNewPost()">Publicar Agora</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 3200);
+    }
+
+    function filterPosts(category, btn) {
+      document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('.post-card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function searchPosts() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      document.querySelectorAll('.post-card').forEach(card => {
+        const text = card.textContent.toLowerCase();
+        card.style.display = text.includes(q) ? 'block' : 'none';
+      });
+    }
+
+    function toggleDetails(btn) {
+      const details = btn.nextElementSibling;
+      details.classList.toggle('open');
+      btn.textContent = details.classList.contains('open') ? 'Ocultar parâmetros' : 'Ver parâmetros técnicos';
+    }
+
+    function switchMandamentos(region, btn) {
+      document.querySelectorAll('.subtab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('mandamentos-brasil').style.display = region === 'brasil' ? 'grid' : 'none';
+      document.getElementById('mandamentos-mundo').style.display = region === 'mundo' ? 'grid' : 'none';
+    }
+
+    function copyVerseWhatsApp() {
+      const text = `✨ *Blog do Evans | Fé e Reflexão*\n\n*Versículo do Dia — Gálatas 2:20 (NVI)*\n“Fui crucificado com Cristo. Assim, já não sou eu quem vive, mas Cristo vive em mim. A vida que agora vivo no corpo, vivo-a pela fé no Filho de Deus, que me amou e se entregou por mim.”\n\n*Para refletir hoje:* O que hoje está roubando a minha paz ou tomando um espaço maior do que merece na minha rotina?\n\n👉 Leia mais no Blog do Evans: ${window.location.href}\n#Fé #Reflexão #Gálatas220 #PalavraDoDia #BlogDoEvans`;
+      navigator.clipboard.writeText(text).then(() => showToast('Texto formatado copiado para o WhatsApp!'));
+    }
+
+    function shareArticleWhatsApp(title) {
+      const text = `📌 *Blog do Evans*\n${title}\n\nLeia completo: ${window.location.href}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    function shareSiteWhatsApp() {
+      const text = `Conheça o *Blog do Evans* (por Evandro N. Zanelato) — Fé e Reflexão, Estratégias do Profit na Bolsa e Lazer: ${window.location.href}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    function openModal() {
+      document.getElementById('postModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('postModal').classList.remove('open');
+    }
+
+    function renderSavedPosts() {
+      const saved = JSON.parse(localStorage.getItem('blog_do_evans_posts') || '[]');
+      const container = document.getElementById('postsContainer');
+      const labels = {
+        fe: { badge: 'badge-faith', name: '1. Fé e Reflexão' },
+        economia: { badge: 'badge-finance', name: '2. Economia e Mercado Financeiro' },
+        lazer: { badge: 'badge-leisure', name: '3. Lazer e Esportes' }
+      };
+
+      saved.forEach(p => {
+        const info = labels[p.category] || labels.fe;
+        const article = document.createElement('article');
+        article.className = 'card post-card';
+        article.dataset.category = p.category;
+        article.innerHTML = `
+          <span class="badge ${info.badge}">${info.name}</span>
+          <h2>${p.title}</h2>
+          <p class="meta">Por Evandro N. Zanelato &bull; Publicado em ${p.date}</p>
+          <p>${p.content.replace(/\n/g, '<br/>')}</p>
+          <div class="card-actions">
+            <button class="btn btn-whatsapp" onclick="shareArticleWhatsApp('${p.title.replace(/'/g, "\'")}')">Compartilhar no WhatsApp</button>
+          </div>
+        `;
+        container.prepend(article);
+      });
+    }
+
+    function saveNewPost() {
+      const category = document.getElementById('postCategory').value;
+      const title = document.getElementById('postTitle').value.trim();
+      const content = document.getElementById('postContent').value.trim();
+      if (!title || !content) {
+        showToast('Preencha o título e o conteúdo do artigo.');
+        return;
+      }
+      const saved = JSON.parse(localStorage.getItem('blog_do_evans_posts') || '[]');
+      saved.push({
+        category,
+        title,
+        content,
+        date: new Date().toLocaleDateString('pt-BR')
+      });
+      localStorage.setItem('blog_do_evans_posts', JSON.stringify(saved));
+      closeModal();
+      location.reload();
+    }
+
+    function downloadHTML() {
+      const blob = new Blob([document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'index.html';
+      a.click();
+      showToast('Arquivo index.html baixado!');
+    }
+
+    renderSavedPosts();
+  </script>
+</body>
+</html>
